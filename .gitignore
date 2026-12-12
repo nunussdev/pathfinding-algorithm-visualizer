@@ -1,0 +1,25 @@
+# CMake / IDE build artifacts
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Executables / objects
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.pdb
+*.ilk
+
+# Generated editor & OS data
+.vscode/ipch/
+.vs/
+.DS_Store
+Thumbs.db
+
+# Local logs
+*.log
