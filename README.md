@@ -66,9 +66,13 @@ Each move enters an adjacent tile in the four cardinal directions. Entering a no
 
 ## Download for Windows
 
-Download the automated Windows build from **[GitHub Actions](https://github.com/nunussdev/pathfinding-algorithm-visualizer/actions/workflows/build-windows.yml)**. Open a successful **Build Windows EXE** run, scroll to **Artifacts**, download `PathfindingVisualizer-Windows`, extract the ZIP, and run `PathfindingVisualizer.exe`.
+**[Download PathfindingVisualizer.exe (Windows)](https://github.com/nunussdev/pathfinding-algorithm-visualizer/releases/download/v1.0.0/PathfindingVisualizer.exe)**
 
-Artifacts are temporary downloads; if one has expired, trigger a new workflow run or build from source below.
+Or download the **[Windows ZIP package](https://github.com/nunussdev/pathfinding-algorithm-visualizer/releases/download/v1.0.0/PathfindingVisualizer-Windows-v1.0.0.zip)** (includes the executable and README).
+
+See the **[v1.0.0 release page](https://github.com/nunussdev/pathfinding-algorithm-visualizer/releases/tag/v1.0.0)** for release notes. Windows may display a SmartScreen warning because the executable is not code-signed.
+
+For newer builds, see the automated [GitHub Actions](https://github.com/nunussdev/pathfinding-algorithm-visualizer/actions/workflows/build-windows.yml) artifacts.
 
 ## Build with CMake
 
