@@ -14,7 +14,29 @@ An interactive pathfinding visualizer built with **C++17** and **raylib**. Explo
 
 ## Screenshots
 
-Screenshots will be added here when available.
+### Main interface
+
+![Map editor and algorithm selector](assets/screenshots/01-main-interface.png)
+
+An interactive map editor with tile editing, algorithm selection, and a live-results panel.
+
+### A* pathfinding
+
+![A* search visualization and route statistics](assets/screenshots/02-astar-path.png)
+
+A* exploration with the final route highlighted and statistics for explored cells, moves, and total cost.
+
+### Algorithm comparison
+
+![Four-algorithm comparison panel](assets/screenshots/03-algorithm-comparison.png)
+
+Compare BFS, DFS, Dijkstra, and A* on the same map using explored-cell counts, moves, and route costs.
+
+### Weighted grid and Dijkstra
+
+![Weighted terrain demonstrating cost-aware pathfinding](assets/screenshots/04-weighted-dijkstra.png)
+
+Weighted terrain demonstrates why fewer moves do not necessarily mean a cheaper route. Dijkstra and A* avoid expensive tiles to find the lowest-cost path.
 
 ## Controls
 
@@ -42,6 +64,12 @@ Screenshots will be added here when available.
 
 Each move enters an adjacent tile in the four cardinal directions. Entering a normal tile costs **1**, while entering a numbered tile costs its digit value (**2–9**). The start has zero initial cost. The Manhattan heuristic is admissible here because every move has a cost of at least 1.
 
+## Download for Windows
+
+Download the automated Windows build from **[GitHub Actions](https://github.com/nunussdev/pathfinding-algorithm-visualizer/actions/workflows/build-windows.yml)**. Open a successful **Build Windows EXE** run, scroll to **Artifacts**, download `PathfindingVisualizer-Windows`, extract the ZIP, and run `PathfindingVisualizer.exe`.
+
+Artifacts are temporary downloads; if one has expired, trigger a new workflow run or build from source below.
+
 ## Build with CMake
 
 Prerequisites: a **C++17 compiler**, **CMake 3.20+**, and **Git**. The provided CMake configuration automatically fetches raylib 5.5 during setup; an internet connection is needed for the initial configuration.
@@ -61,6 +89,15 @@ Alternatively, if you already use the [raylib Quickstart](https://github.com/ray
 pathfinding-algorithm-visualizer/
 ├── src/
 │   └── main.cpp
+├── assets/
+│   └── screenshots/
+│       ├── 01-main-interface.png
+│       ├── 02-astar-path.png
+│       ├── 03-algorithm-comparison.png
+│       └── 04-weighted-dijkstra.png
+├── .github/
+│   └── workflows/
+│       └── build-windows.yml
 ├── CMakeLists.txt
 ├── .gitignore
 └── README.md
