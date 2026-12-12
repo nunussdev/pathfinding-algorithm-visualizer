@@ -1,0 +1,55 @@
+name: Publish Windows v1.0.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-release:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build Windows Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Package application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package
+          Copy-Item "build/Release/pathfinding_visualizer.exe" "package/PathfindingVisualizer.exe"
+          Copy-Item "README.md" "package/README.md"
+          Compress-Archive -Path "package/*" -DestinationPath "PathfindingVisualizer-Windows-v1.0.0.zip" -Force
+          @'
+          ## Pathfinding Visualizer v1.0.0
+
+          First public Windows release of the C++ / raylib pathfinding visualizer.
+
+          ### Features
+          - BFS, DFS, Dijkstra, and A* pathfinding
+          - Animated maze exploration and route visualization
+          - Editable walls and weighted tiles
+          - Algorithm comparison with explored cells, move count, and route cost
+          - Adjustable animation speed and weighted demo map
+
+          ### Windows download
+          Download **PathfindingVisualizer.exe** to run the app directly, or download the ZIP archive with README.
+          Windows may show a SmartScreen warning for an unsigned new application. Inspect the source before running if you prefer.
+          '@ | Set-Content -Encoding utf8 "release-notes.md"
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 "package/PathfindingVisualizer.exe" "PathfindingVisualizer-Windows-v1.0.0.zip" --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Pathfinding Visualizer v1.0.0" --notes-file "release-notes.md"
