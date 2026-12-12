@@ -1,0 +1,34 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Prepare Windows package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package
+          Copy-Item "build/Release/pathfinding_visualizer.exe" "package/PathfindingVisualizer.exe"
+          Copy-Item "README.md" "package/README.md"
+
+      - name: Upload downloadable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: PathfindingVisualizer-Windows
+          path: package/
+          if-no-files-found: error
